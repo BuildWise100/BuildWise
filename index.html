@@ -10,7 +10,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>BuildWise | Plan Your Build</title>
+<title>BuildWise | Your Vehicle Build Planner</title>
 
 <style>
 
@@ -20,31 +20,29 @@ body{margin:0;background:#101318;color:#f4f6fa;font-family:Arial,sans-serif}
 
 .wrap{max-width:850px;margin:auto;padding:24px 16px 50px}
 
-header{font-size:25px;font-weight:900;margin-bottom:45px}
+header{font-size:25px;font-weight:900;margin-bottom:38px}
 
 header span{color:#83d2ad}
 
-.hero{margin-bottom:25px}
-
-.eyebrow{color:#83d2ad;font-size:12px;font-weight:bold;letter-spacing:2px}
-
 h1{font-size:clamp(38px,8vw,58px);line-height:1.05;margin:12px 0}
-
-p{color:#aab4c2;line-height:1.5}
-
-.panel{background:#1a222c;border:1px solid #303a49;border-radius:17px;padding:20px;margin:17px 0}
 
 h2{font-size:19px;margin:0 0 17px}
 
+p{color:#aab4c2;line-height:1.5}
+
+.eyebrow{color:#83d2ad;font-size:12px;font-weight:bold;letter-spacing:2px}
+
+.panel{background:#1a222c;border:1px solid #303a49;border-radius:17px;padding:20px;margin:17px 0}
+
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-
-label{display:block;color:#aab4c2;font-size:13px;margin-bottom:6px}
-
-input,select{width:100%;padding:12px;background:#10151c;color:white;border:1px solid #394555;border-radius:9px;font-size:16px}
 
 .field{min-width:0}
 
 .full{grid-column:1/-1}
+
+label{display:block;color:#aab4c2;font-size:13px;margin-bottom:6px}
+
+input,select{width:100%;padding:12px;background:#10151c;color:white;border:1px solid #394555;border-radius:9px;font-size:16px}
 
 button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer}
 
@@ -52,25 +50,31 @@ button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:
 
 .secondary{background:#293442;color:white;border:1px solid #394555}
 
+.danger{background:#382b30;color:#ffb4a9}
+
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 
 .upgrade{display:grid;grid-template-columns:1fr 115px 38px;gap:9px;margin-bottom:12px;align-items:end}
 
 .upgrade .full{grid-column:1/-1}
 
-.remove{background:#382b30;color:#ffb4a9;height:44px;font-size:20px}
-
 .total{background:#10241f;border:1px solid #315c4a;border-radius:13px;padding:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-
-.total strong{font-size:16px}
 
 .amount{font-size:30px;font-weight:900;color:#b8f0d2}
 
 .small{font-size:12px;color:#aab4c2}
 
+.garage-list{display:grid;gap:10px}
+
+.garage-card{background:#10151c;border:1px solid #394555;border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+.garage-card strong{display:block}
+
+.garage-card button{padding:9px 11px}
+
 footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
 
-@media(max-width:550px){.grid{grid-template-columns:1fr}.upgrade{grid-template-columns:1fr 95px 35px}.panel{padding:15px}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.upgrade{grid-template-columns:1fr 95px 35px}.panel{padding:15px}.garage-card{align-items:flex-start;flex-direction:column}}
 
 </style>
 
@@ -82,13 +86,25 @@ footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
 
 <header>BUILD<span>WISE</span></header>
 
-<section class="hero">
+<section>
 
 <div class="eyebrow">THE UNIVERSAL VEHICLE BUILD PLANNER</div>
 
-<h1>Plan your build.<br>Know your budget.</h1>
+<h1>Your vehicles.<br>Your builds.</h1>
 
-<p>From trucks and cars to SUVs, Jeeps, motorcycles and more. Organize your upgrades and estimate your project cost.</p>
+<p>Plan upgrades, track estimated costs, and keep all your vehicle projects organized in one garage.</p>
+
+</section>
+
+<section class="panel">
+
+<h2>My Garage</h2>
+
+<p class="small">Save multiple vehicles and load their individual build plans.</p>
+
+<div id="garage" class="garage-list"></div>
+
+<p id="emptyGarage" class="small">Your garage is empty. Add a vehicle below!</p>
 
 </section>
 
@@ -148,6 +164,14 @@ footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
 
 </div>
 
+<div class="actions">
+
+<button class="primary" id="saveVehicle">Save vehicle to My Garage</button>
+
+<button class="secondary" id="newVehicle">New vehicle</button>
+
+</div>
+
 </section>
 
 <section class="panel">
@@ -162,7 +186,7 @@ footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
 
 </div>
 
-<p class="small">Add the upgrades you want and enter your estimated prices.</p>
+<p class="small">Enter your own estimated prices. Compatibility and fitment are not verified.</p>
 
 </section>
 
@@ -202,21 +226,21 @@ footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
 
 <div class="actions">
 
-<button class="primary" id="save">Save my build</button>
+<button class="primary" id="saveBuild">Save build</button>
 
-<button class="secondary" id="load">Load saved build</button>
+<button class="secondary" id="loadBuild">Load saved build</button>
 
 <button class="secondary" id="share">Share build</button>
 
-<button class="secondary" id="clear">Clear</button>
+<button class="danger" id="clear">Clear current build</button>
 
 </div>
 
-<p class="small">Saved builds stay in this browser on this device.</p>
+<p class="small">Garage data is saved in this browser on this device. It is not yet synced to an online account.</p>
 
 </section>
 
-<footer>BuildWise is a planning tool. Always verify part compatibility, vehicle safety, and local laws before purchasing or installing upgrades.</footer>
+<footer>BuildWise is a planning tool. Always verify part compatibility, safety, and local laws before purchasing or installing upgrades.</footer>
 
 </div>
 
@@ -233,6 +257,8 @@ const categories=[
 "Lighting","Brakes","Maintenance / repair","Safety","Other"
 
 ];
+
+let currentVehicleId=null;
 
 function addUpgrade(data={}){
 
@@ -260,7 +286,7 @@ function addUpgrade(data={}){
 
  const remove=document.createElement("button");
 
- remove.className="remove";remove.textContent="×";
+ remove.className="danger";remove.textContent="×";
 
  remove.type="button";
 
@@ -268,7 +294,7 @@ function addUpgrade(data={}){
 
  const name=document.createElement("input");
 
- name.placeholder="Name of upgrade (example: new wheels)";
+ name.placeholder="Name of upgrade";
 
  name.value=data.name||"";
 
@@ -308,32 +334,6 @@ function getPlan(){
 
 }
 
-function calculate(){
-
- const parts=[...$("upgrades").children].reduce((sum,row)=>
-
-  sum+(Number(row.children[1].value)||0),0);
-
- const total=parts+(Number($("labor").value)||0)+(Number($("other").value)||0);
-
- $("total").textContent=new Intl.NumberFormat("en-US",{
-
-  style:"currency",currency:"USD",maximumFractionDigits:0
-
- }).format(total);
-
- const budget=Number($("budget").value)||0;
-
- $("status").textContent=budget?
-
-  (total>budget?"Over budget by $"+(total-budget).toLocaleString():
-
-  "$"+(budget-total).toLocaleString()+" left in your budget"):
-
-  "Enter a budget to compare your estimate.";
-
-}
-
 function loadPlan(p){
 
  $("type").value=p.type||"Car";
@@ -360,29 +360,163 @@ function loadPlan(p){
 
 }
 
-$("add").onclick=()=>addUpgrade();
+function calculate(){
 
-$("save").onclick=()=>{
+ const parts=[...$("upgrades").children].reduce((sum,row)=>
 
- localStorage.setItem("buildwise",JSON.stringify(getPlan()));
+  sum+(Number(row.children[1].value)||0),0);
 
- alert("Your build has been saved on this device!");
+ const total=parts+(Number($("labor").value)||0)+(Number($("other").value)||0);
+
+ $("total").textContent=new Intl.NumberFormat("en-US",{
+
+  style:"currency",currency:"USD",maximumFractionDigits:0
+
+ }).format(total);
+
+ const budget=Number($("budget").value)||0;
+
+ $("status").textContent=budget?
+
+  (total>budget?"Over budget by $"+(total-budget).toLocaleString():
+
+  "$"+(budget-total).toLocaleString()+" left in your budget"):
+
+  "Enter a budget to compare your estimate.";
+
+}
+
+function getGarage(){
+
+ try{return JSON.parse(localStorage.getItem("buildwise-garage")||"[]")}
+
+ catch(e){return []}
+
+}
+
+function saveGarage(list){
+
+ localStorage.setItem("buildwise-garage",JSON.stringify(list));
+
+ renderGarage();
+
+}
+
+function renderGarage(){
+
+ const list=getGarage();
+
+ $("garage").innerHTML="";
+
+ $("emptyGarage").style.display=list.length?"none":"block";
+
+ list.forEach(vehicle=>{
+
+  const card=document.createElement("div");
+
+  card.className="garage-card";
+
+  const info=document.createElement("div");
+
+  const title=document.createElement("strong");
+
+  title.textContent=[vehicle.plan.year,vehicle.plan.make,vehicle.plan.model].filter(Boolean).join(" ")||"Unnamed vehicle";
+
+  const subtitle=document.createElement("span");
+
+  subtitle.className="small";
+
+  subtitle.textContent=(vehicle.plan.build||vehicle.plan.type)+" · "+vehicle.plan.upgrades.length+" upgrades";
+
+  info.append(title,subtitle);
+
+  const buttons=document.createElement("div");
+
+  buttons.className="actions";
+
+  const load=document.createElement("button");
+
+  load.className="primary";load.textContent="Open";
+
+  load.onclick=()=>{currentVehicleId=vehicle.id;loadPlan(vehicle.plan);window.scrollTo({top:0,behavior:"smooth"})};
+
+  const del=document.createElement("button");
+
+  del.className="danger";del.textContent="Delete";
+
+  del.onclick=()=>{
+
+   if(confirm("Delete this vehicle and its saved build?")){
+
+    saveGarage(getGarage().filter(v=>v.id!==vehicle.id));
+
+    if(currentVehicleId===vehicle.id){currentVehicleId=null;loadPlan({})}
+
+   }
+
+  };
+
+  buttons.append(load,del);card.append(info,buttons);$("garage").append(card);
+
+ });
+
+}
+
+function saveVehicle(){
+
+ const plan=getPlan();
+
+ if(!plan.year&&!plan.make&&!plan.model){alert("Enter at least a year, make, or model first.");return}
+
+ const list=getGarage();
+
+ let id=currentVehicleId;
+
+ if(!id)id=String(Date.now());
+
+ const existing=list.findIndex(v=>v.id===id);
+
+ const entry={id,plan};
+
+ if(existing>=0)list[existing]=entry;else list.push(entry);
+
+ currentVehicleId=id;saveGarage(list);
+
+ alert("Vehicle saved to My Garage!");
+
+}
+
+$("saveVehicle").onclick=saveVehicle;
+
+$("newVehicle").onclick=()=>{
+
+ currentVehicleId=null;loadPlan({});
+
+ window.scrollTo({top:0,behavior:"smooth"});
 
 };
 
-$("load").onclick=()=>{
+$("add").onclick=()=>addUpgrade();
 
- const p=localStorage.getItem("buildwise");
+$("saveBuild").onclick=()=>{
 
- if(p)loadPlan(JSON.parse(p));
+ localStorage.setItem("buildwise-current-build",JSON.stringify(getPlan()));
 
- else alert("No saved build found on this device.");
+ alert("Build saved on this device!");
+
+};
+
+$("loadBuild").onclick=()=>{
+
+ const p=localStorage.getItem("buildwise-current-build");
+
+ if(p)loadPlan(JSON.parse(p));else alert("No saved build found.");
 
 };
 
 $("clear").onclick=()=>{
 
- if(confirm("Clear your current build?"))loadPlan({});
+ if(confirm("Clear your current build?")){currentVehicleId=null;loadPlan({})}
 
 };
 
@@ -390,23 +524,17 @@ $("share").onclick=()=>{
 
  const p=getPlan();
 
- const lines=[
+ const lines=["My BuildWise plan",
 
-  "My BuildWise plan",
+ [p.year,p.make,p.model].filter(Boolean).join(" "),
 
-  p.year+" "+p.make+" "+p.model,
+ "Vehicle type: "+p.type,
 
-  "Vehicle type: "+p.type,
+ ...p.upgrades.map(x=>x.category+": "+(x.name||"Upgrade")+" — $"+(x.price||0)),
 
-  ...p.upgrades.map(x=>x.category+": "+(x.name||"Upgrade")+" — $"+(x.price||0)),
+ "Labor: $"+(p.labor||0),"Other costs: $"+(p.other||0),
 
-  "Labor: $"+(p.labor||0),
-
-  "Other costs: $"+(p.other||0),
-
-  "Estimated total: "+$("total").textContent
-
- ];
+ "Estimated total: "+$("total").textContent];
 
  const text=lines.join("\n");
 
@@ -420,9 +548,7 @@ $("share").onclick=()=>{
 
 ["budget","labor","other"].forEach(id=>$(id).addEventListener("input",calculate));
 
-addUpgrade();
-
-calculate();
+addUpgrade();calculate();renderGarage();
 
 </script>
 
