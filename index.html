@@ -1,0 +1,431 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>BuildWise | Plan Your Build</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#101318;color:#f4f6fa;font-family:Arial,sans-serif}
+
+.wrap{max-width:850px;margin:auto;padding:24px 16px 50px}
+
+header{font-size:25px;font-weight:900;margin-bottom:45px}
+
+header span{color:#83d2ad}
+
+.hero{margin-bottom:25px}
+
+.eyebrow{color:#83d2ad;font-size:12px;font-weight:bold;letter-spacing:2px}
+
+h1{font-size:clamp(38px,8vw,58px);line-height:1.05;margin:12px 0}
+
+p{color:#aab4c2;line-height:1.5}
+
+.panel{background:#1a222c;border:1px solid #303a49;border-radius:17px;padding:20px;margin:17px 0}
+
+h2{font-size:19px;margin:0 0 17px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+
+label{display:block;color:#aab4c2;font-size:13px;margin-bottom:6px}
+
+input,select{width:100%;padding:12px;background:#10151c;color:white;border:1px solid #394555;border-radius:9px;font-size:16px}
+
+.field{min-width:0}
+
+.full{grid-column:1/-1}
+
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer}
+
+.primary{background:#83d2ad;color:#102018}
+
+.secondary{background:#293442;color:white;border:1px solid #394555}
+
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+
+.upgrade{display:grid;grid-template-columns:1fr 115px 38px;gap:9px;margin-bottom:12px;align-items:end}
+
+.upgrade .full{grid-column:1/-1}
+
+.remove{background:#382b30;color:#ffb4a9;height:44px;font-size:20px}
+
+.total{background:#10241f;border:1px solid #315c4a;border-radius:13px;padding:17px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+
+.total strong{font-size:16px}
+
+.amount{font-size:30px;font-weight:900;color:#b8f0d2}
+
+.small{font-size:12px;color:#aab4c2}
+
+footer{font-size:12px;color:#aab4c2;text-align:center;margin-top:30px}
+
+@media(max-width:550px){.grid{grid-template-columns:1fr}.upgrade{grid-template-columns:1fr 95px 35px}.panel{padding:15px}}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>BUILD<span>WISE</span></header>
+
+<section class="hero">
+
+<div class="eyebrow">THE UNIVERSAL VEHICLE BUILD PLANNER</div>
+
+<h1>Plan your build.<br>Know your budget.</h1>
+
+<p>From trucks and cars to SUVs, Jeeps, motorcycles and more. Organize your upgrades and estimate your project cost.</p>
+
+</section>
+
+<section class="panel">
+
+<h2>1. Your vehicle</h2>
+
+<div class="grid">
+
+<div class="field">
+
+<label>Vehicle type</label>
+
+<select id="type">
+
+<option>Car</option><option>Truck</option><option>SUV</option>
+
+<option>Jeep / 4x4</option><option>Sports car</option>
+
+<option>Van</option><option>Motorcycle</option>
+
+<option>ATV / UTV</option><option>Other</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>Year</label><input id="year" placeholder="2020">
+
+</div>
+
+<div class="field">
+
+<label>Make</label><input id="make" placeholder="Ford">
+
+</div>
+
+<div class="field">
+
+<label>Model</label><input id="model" placeholder="Mustang">
+
+</div>
+
+<div class="field full">
+
+<label>Build name</label><input id="build" placeholder="My dream build">
+
+</div>
+
+<div class="field">
+
+<label>Your budget ($)</label><input id="budget" type="number" min="0" placeholder="5000">
+
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>2. Your upgrades</h2>
+
+<div id="upgrades"></div>
+
+<div class="actions">
+
+<button class="secondary" id="add">+ Add an upgrade</button>
+
+</div>
+
+<p class="small">Add the upgrades you want and enter your estimated prices.</p>
+
+</section>
+
+<section class="panel">
+
+<h2>3. Calculate your build</h2>
+
+<div class="grid">
+
+<div class="field">
+
+<label>Labor / installation ($)</label>
+
+<input id="labor" type="number" min="0" value="0">
+
+</div>
+
+<div class="field">
+
+<label>Other costs ($)</label>
+
+<input id="other" type="number" min="0" value="0">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="total">
+
+<div><strong>Estimated total</strong><div class="small" id="status">Add prices to get started.</div></div>
+
+<div class="amount" id="total">$0</div>
+
+</div>
+
+<div class="actions">
+
+<button class="primary" id="save">Save my build</button>
+
+<button class="secondary" id="load">Load saved build</button>
+
+<button class="secondary" id="share">Share build</button>
+
+<button class="secondary" id="clear">Clear</button>
+
+</div>
+
+<p class="small">Saved builds stay in this browser on this device.</p>
+
+</section>
+
+<footer>BuildWise is a planning tool. Always verify part compatibility, vehicle safety, and local laws before purchasing or installing upgrades.</footer>
+
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+
+const categories=[
+
+"Wheels & tires","Suspension / lift / lowering","Engine / performance",
+
+"Exhaust","Exterior / appearance","Interior","Audio / electronics",
+
+"Lighting","Brakes","Maintenance / repair","Safety","Other"
+
+];
+
+function addUpgrade(data={}){
+
+ const row=document.createElement("div");
+
+ row.className="upgrade";
+
+ const category=document.createElement("select");
+
+ categories.forEach(c=>{
+
+  const option=document.createElement("option");
+
+  option.value=c;option.textContent=c;category.appendChild(option);
+
+ });
+
+ category.value=data.category||categories[0];
+
+ const price=document.createElement("input");
+
+ price.type="number";price.min="0";price.placeholder="Price";
+
+ price.value=data.price||"";
+
+ const remove=document.createElement("button");
+
+ remove.className="remove";remove.textContent="×";
+
+ remove.type="button";
+
+ remove.onclick=()=>{row.remove();calculate()};
+
+ const name=document.createElement("input");
+
+ name.placeholder="Name of upgrade (example: new wheels)";
+
+ name.value=data.name||"";
+
+ name.className="full";
+
+ row.append(category,price,remove,name);
+
+ $("upgrades").appendChild(row);
+
+ price.addEventListener("input",calculate);
+
+}
+
+function getPlan(){
+
+ return {
+
+  type:$("type").value,year:$("year").value,
+
+  make:$("make").value,model:$("model").value,
+
+  build:$("build").value,budget:$("budget").value,
+
+  labor:$("labor").value,other:$("other").value,
+
+  upgrades:[...$("upgrades").children].map(row=>({
+
+   category:row.children[0].value,
+
+   price:row.children[1].value,
+
+   name:row.children[3].value
+
+  }))
+
+ };
+
+}
+
+function calculate(){
+
+ const parts=[...$("upgrades").children].reduce((sum,row)=>
+
+  sum+(Number(row.children[1].value)||0),0);
+
+ const total=parts+(Number($("labor").value)||0)+(Number($("other").value)||0);
+
+ $("total").textContent=new Intl.NumberFormat("en-US",{
+
+  style:"currency",currency:"USD",maximumFractionDigits:0
+
+ }).format(total);
+
+ const budget=Number($("budget").value)||0;
+
+ $("status").textContent=budget?
+
+  (total>budget?"Over budget by $"+(total-budget).toLocaleString():
+
+  "$"+(budget-total).toLocaleString()+" left in your budget"):
+
+  "Enter a budget to compare your estimate.";
+
+}
+
+function loadPlan(p){
+
+ $("type").value=p.type||"Car";
+
+ $("year").value=p.year||"";
+
+ $("make").value=p.make||"";
+
+ $("model").value=p.model||"";
+
+ $("build").value=p.build||"";
+
+ $("budget").value=p.budget||"";
+
+ $("labor").value=p.labor||0;
+
+ $("other").value=p.other||0;
+
+ $("upgrades").innerHTML="";
+
+ (p.upgrades&&p.upgrades.length?p.upgrades:[{}]).forEach(addUpgrade);
+
+ calculate();
+
+}
+
+$("add").onclick=()=>addUpgrade();
+
+$("save").onclick=()=>{
+
+ localStorage.setItem("buildwise",JSON.stringify(getPlan()));
+
+ alert("Your build has been saved on this device!");
+
+};
+
+$("load").onclick=()=>{
+
+ const p=localStorage.getItem("buildwise");
+
+ if(p)loadPlan(JSON.parse(p));
+
+ else alert("No saved build found on this device.");
+
+};
+
+$("clear").onclick=()=>{
+
+ if(confirm("Clear your current build?"))loadPlan({});
+
+};
+
+$("share").onclick=()=>{
+
+ const p=getPlan();
+
+ const lines=[
+
+  "My BuildWise plan",
+
+  p.year+" "+p.make+" "+p.model,
+
+  "Vehicle type: "+p.type,
+
+  ...p.upgrades.map(x=>x.category+": "+(x.name||"Upgrade")+" — $"+(x.price||0)),
+
+  "Labor: $"+(p.labor||0),
+
+  "Other costs: $"+(p.other||0),
+
+  "Estimated total: "+$("total").textContent
+
+ ];
+
+ const text=lines.join("\n");
+
+ if(navigator.share)navigator.share({title:"My BuildWise plan",text}).catch(()=>{});
+
+ else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Build copied!"));
+
+ else alert(text);
+
+};
+
+["budget","labor","other"].forEach(id=>$(id).addEventListener("input",calculate));
+
+addUpgrade();
+
+calculate();
+
+</script>
+
+</body>
+
+</html>
