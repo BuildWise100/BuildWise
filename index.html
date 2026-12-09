@@ -1,1109 +1,165 @@
-
-
-<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<meta name="theme-color" content="#10151c">
-
-<title>BuildWise | Your Vehicle Headquarters</title>
-
 <style>
 
-:root{--bg:#0e1319;--panel:#19222d;--panel2:#111923;--line:#344354;--green:#83d2ad;--muted:#aab7c5;--white:#f5f7fa;--red:#ff9d96;--gold:#e8c77c}
+.catalog-modal{
 
-*{box-sizing:border-box}
+  display:none;position:fixed;inset:0;z-index:9999;
 
-html{scroll-behavior:smooth}
+  background:#0b1119ed;overflow-y:auto;padding:12px;
 
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+}
 
-.wrap{max-width:1120px;margin:auto;padding:17px 15px 55px}
+.catalog-modal.open{display:block}
 
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0 24px}
+.catalog-shell{
 
-.logo{font-size:27px;font-weight:950;letter-spacing:-1.5px}
+  max-width:900px;margin:10px auto;background:#19222d;
 
-.logo span{color:var(--green)}
+  border:1px solid #344354;border-radius:16px;padding:14px;
 
-nav{display:flex;gap:5px;flex-wrap:wrap}
+}
 
-nav a{color:var(--muted);text-decoration:none;font-size:12px;padding:9px;border-radius:7px}
+.catalog-modal-top{
 
-nav a:hover{background:var(--panel)}
+  display:flex;justify-content:space-between;align-items:center;
 
-.hero{padding:22px 0 25px}
+  gap:10px;margin-bottom:12px;position:sticky;top:0;
 
-.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:bold}
+  background:#19222d;padding:8px 0;z-index:2;
 
-h1{font-size:clamp(38px,8vw,68px);line-height:1;margin:13px 0}
+}
 
-h2{font-size:21px;margin:0 0 15px}
+.catalog-modal .panel{margin:0}
 
-h3{font-size:16px;margin:0 0 8px}
+.catalog-modal .tabs{
 
-p{color:var(--muted);line-height:1.5}
+  flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;
 
-.small{font-size:12px;color:var(--muted)}
+  padding-bottom:8px;
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;margin:16px 0}
+}
 
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.catalog-modal .tab{flex:0 0 auto}
 
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-
-.field{min-width:0}
-
-.full{grid-column:1/-1}
-
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-
-input,select,textarea{width:100%;min-width:0;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:white;font-size:14px}
-
-textarea{min-height:85px;resize:vertical}
-
-input[type=range]{padding:0;accent-color:var(--green)}
-
-input[type=file]{font-size:12px}
-
-button{border:0;border-radius:9px;padding:11px 14px;font-weight:bold;font-size:13px;cursor:pointer}
-
-button:active{transform:scale(.98)}
-
-.primary{background:var(--green);color:#102019}
-
-.secondary{background:#2b3948;color:white;border:1px solid #435367}
-
-.danger{background:#412e34;color:#ffc0b8}
-
-.gold{background:#443b27;color:#f4dc9c}
-
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}
-
-.tab{background:#293746;color:#dce4eb}
-
-.tab.active{background:var(--green);color:#102019}
-
-.pill{display:inline-block;background:#263e36;color:#a8e8c9;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold}
-
-.garage,.catalog,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-
-.vehicle-card,.product-card,.data-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;min-width:0}
-
-.vehicle-card{display:flex;justify-content:space-between;gap:10px;align-items:center}
-
-.vehicle-card strong{display:block;margin-bottom:5px}
-
-.product-card{display:flex;flex-direction:column;gap:8px}
-
-.product-card p{font-size:13px;margin:0}
-
-.product-card button{margin-top:auto}
-
-.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
-
-.hidden{display:none!important}
-
-.notice{background:#252f3b;padding:12px;border-radius:10px;color:var(--muted);font-size:12px;line-height:1.55}
-
-.total{background:#10271f;border:1px solid #315c4a;border-radius:13px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-
-.amount{font-size:29px;font-weight:900;color:#b8f0d2}
-
-.preview{background:linear-gradient(145deg,#26313e,#101820);border:1px solid #435162;border-radius:14px;overflow:hidden;position:relative;min-height:205px;display:flex;align-items:center;justify-content:center}
-
-.preview img{display:block;width:100%;max-height:440px;object-fit:contain}
-
-.preview-empty{text-align:center;padding:35px 15px;color:var(--muted)}
-
-.preview-empty b{display:block;color:white;font-size:16px;margin-bottom:8px}
-
-.preview-label{position:absolute;left:10px;top:10px;background:#10151cbb;padding:7px 9px;border-radius:7px;font-size:11px}
-
-.wheel{position:absolute;width:10%;aspect-ratio:1;border:5px solid #171b20;border-radius:50%;background:radial-gradient(circle,#aab2bb 0 12%,#343d47 14% 35%,#10151c 38% 100%);box-shadow:0 0 0 2px #777}
-
-.wheel.a{left:20%;bottom:13%}.wheel.b{right:20%;bottom:13%}
-
-.preview-hint{font-size:11px;color:var(--muted);margin-top:7px}
-
-.upgrade-row{display:grid;grid-template-columns:minmax(0,1fr) 95px 34px;gap:7px;margin:9px 0;align-items:center}
-
-.upgrade-row input,.upgrade-row select{padding:10px;font-size:13px}
-
-.upgrade-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
-
-.status{font-size:11px;color:var(--gold);margin:4px 0}
-
-hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-
-footer{text-align:center;color:var(--muted);font-size:11px;margin-top:28px}
-
-.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px}
-
-.stat strong{display:block;font-size:22px;margin-top:6px}
-
-.checkline{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-
-.checkline input{width:auto}
-
-progress{width:100%;height:10px;accent-color:var(--green)}
+.catalog-modal .catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 @media(max-width:650px){
 
- .grid,.grid3,.garage,.catalog,.cards{grid-template-columns:1fr}
-
- .panel{padding:14px}
-
- .vehicle-card{align-items:flex-start;flex-direction:column}
-
- .upgrade-row{grid-template-columns:minmax(0,1fr) 82px 33px}
+  .catalog-modal .catalog{grid-template-columns:1fr}
 
 }
 
 </style>
 
-</head>
-
-<body>
-
-<div class="wrap">
-
-<header>
-
- <div class="logo">BUILD<span>WISE</span></div>
-
- <nav>
-
-  <a href="#garage">Garage</a><a href="#visualizer">Visualizer</a>
-
-  <a href="#catalog">Catalog</a><a href="#planner">Planner</a>
-
-  <a href="#maintenance">Maintenance</a><a href="#tools">Tools</a>
-
- </nav>
-
-</header>
-
-<section class="hero">
-
- <div class="eyebrow">THE VEHICLE BUILD HEADQUARTERS</div>
-
- <h1>Dream it.<br>Plan it. Build it.</h1>
-
- <p>Manage your vehicles, explore upgrades, visualize your ideas, and keep every project organized.</p>
-
- <div class="actions"><a href="#garage"><button class="primary">Open my garage</button></a><a href="#catalog"><button class="secondary">Explore upgrades</button></a></div>
-
-</section>
-
-<section class="grid3">
-
- <div class="stat"><span class="small">Vehicles in garage</span><strong id="statVehicles">0</strong></div>
-
- <div class="stat"><span class="small">Saved upgrades</span><strong id="statUpgrades">0</strong></div>
-
- <div class="stat"><span class="small">Combined build estimates</span><strong id="statSpend">$0</strong></div>
-
-</section>
-
-<section class="panel" id="garage">
-
- <div class="section-head"><h2>My Garage</h2><button class="primary" id="newVehicle">+ Add vehicle</button></div>
-
- <div id="garageList" class="garage"></div>
-
- <div id="garageEmpty" class="empty">Your garage is empty. Add a vehicle to start your first build.</div>
-
-</section>
-
-<section class="panel" id="vehicle">
-
- <h2>Vehicle details</h2>
-
- <div class="grid">
-
-  <div class="field"><label>Vehicle type</label><select id="type">
-
-   <option>Car</option><option>Truck</option><option>SUV</option><option>Jeep / 4x4</option>
-
-   <option>Sports car</option><option>Van</option><option>Motorcycle</option><option>ATV / UTV</option><option>Other</option>
-
-  </select></div>
-
-  <div class="field"><label>Year</label><input id="year" placeholder="2020"></div>
-
-  <div class="field"><label>Make</label><input id="make" placeholder="Ford"></div>
-
-  <div class="field"><label>Model</label><input id="model" placeholder="Mustang"></div>
-
-  <div class="field"><label>Trim / package</label><input id="trim" placeholder="GT, Platinum, Sport..."></div>
-
-  <div class="field"><label>Drivetrain</label><select id="drive"><option value="">Not specified</option><option>FWD</option><option>RWD</option><option>AWD</option><option>4WD</option><option>Other</option></select></div>
-
-  <div class="field full"><label>Build name</label><input id="buildName" placeholder="My dream build"></div>
-
-  <div class="field"><label>Build budget ($)</label><input id="budget" type="number" min="0" placeholder="10000"></div>
-
-  <div class="field"><label>Current mileage</label><input id="mileage" type="number" min="0" placeholder="50000"></div>
-
-  <div class="field full"><label>Vehicle notes</label><textarea id="vehicleNotes" placeholder="Condition, goals, ideas, details..."></textarea></div>
-
- </div>
-
- <div class="actions"><button class="primary" id="saveVehicle">Save vehicle to garage</button><button class="secondary" id="clearVehicle">New blank vehicle</button></div>
-
- <p class="small" id="activeLabel">No vehicle selected.</p>
-
-</section>
-
-<section class="panel" id="visualizer">
-
- <div class="section-head"><h2>Vehicle visualizer</h2><span class="pill">PHOTO STUDIO</span></div>
-
- <p>Upload a photo of your actual vehicle. Experiment with visual effects and wheel-guide overlays.</p>
-
- <label>Upload a vehicle photo</label><input type="file" id="photo" accept="image/*">
-
- <div class="preview">
-
-  <div class="preview-empty" id="previewEmpty"><b>Your vehicle preview</b>Upload a photo to get started.</div>
-
-  <img id="vehiclePhoto" class="hidden" alt="Vehicle preview">
-
-  <div class="preview-label hidden" id="previewLabel">BUILDWISE PREVIEW</div>
-
-  <div class="wheel a hidden" id="wheelA"></div><div class="wheel b hidden" id="wheelB"></div>
-
- </div>
-
- <div class="preview-hint">Visual guides are approximate. They do not change the actual geometry of your vehicle or verify fitment.</div>
-
- <div class="grid">
-
-  <div class="field"><label>Photo effect</label><select id="effect">
-
-   <option value="none">Original</option><option value="grayscale(1)">Black and white</option>
-
-   <option value="sepia(.6)">Warm bronze</option><option value="contrast(1.3)">High contrast</option>
-
-   <option value="saturate(1.5)">More saturated</option><option value="brightness(1.15)">Brighter</option>
-
-  </select></div>
-
-  <div class="field"><label>Wheel guides</label><select id="wheelGuides"><option value="off">Off</option><option value="on">Show guides</option></select></div>
-
-  <div class="field full"><label>Brightness</label><input id="brightness" type="range" min="60" max="140" value="100"></div>
-
- </div>
-
- <div class="actions"><button class="secondary" id="removePhoto">Remove photo</button></div>
-
-</section>
-
-<section class="panel" id="catalog">
-
- <div class="section-head"><h2>Upgrade catalog</h2><span class="pill">IDEA LIBRARY</span></div>
-
- <p>Browse upgrade ideas for cars, trucks, SUVs, off-road vehicles, motorcycles, and more.</p>
-
- <input id="search" placeholder="Search the upgrade catalog...">
-
- <div class="tabs" id="categoryTabs"></div>
-
- <div id="catalogItems" class="catalog"></div>
-
- <p class="small">These are general upgrade ideas, not verified product listings. Always check compatibility for your exact vehicle.</p>
-
-</section>
-
-<section class="panel" id="planner">
-
- <div class="section-head"><h2>Build planner</h2><span class="pill">COST TRACKER</span></div>
-
- <p id="plannerVehicle" class="small">Select or create a vehicle to begin.</p>
-
- <div id="upgradeList"></div>
-
- <div class="actions"><button class="secondary" id="manualAdd">+ Custom upgrade</button></div>
-
- <hr>
-
- <div class="grid">
-
-  <div class="field"><label>Labor / installation ($)</label><input id="labor" type="number" min="0" value="0"></div>
-
-  <div class="field"><label>Other costs ($)</label><input id="other" type="number" min="0" value="0"></div>
-
- </div><br>
-
- <div class="total"><div><strong>Estimated total</strong><div id="budgetStatus" class="small">Set a budget to compare.</div></div><div class="amount" id="total">$0</div></div>
-
- <div class="actions"><button class="primary" id="saveBuild">Save build</button><button class="secondary" id="shareBuild">Share build</button><button class="danger" id="clearBuild">Clear upgrades</button></div>
-
-</section>
-
-<section class="panel" id="checklist">
-
- <div class="section-head"><h2>Build progress</h2><span class="pill">PROJECT TRACKER</span></div>
-
- <p>Track the stage of each upgrade in your current vehicle build.</p>
-
- <div id="progressSummary" class="small">No upgrades yet.</div>
-
- <progress id="progressBar" value="0" max="100"></progress>
-
- <div id="checklistItems"></div>
-
-</section>
-
-<section class="panel" id="maintenance">
-
- <div class="section-head"><h2>Maintenance log</h2><span class="pill">VEHICLE HISTORY</span></div>
-
- <p>Record services, repairs, inspections, and maintenance costs.</p>
-
- <div class="grid">
-
-  <div class="field"><label>Service / repair</label><input id="serviceName" placeholder="Oil change"></div>
-
-  <div class="field"><label>Date</label><input id="serviceDate" type="date"></div>
-
-  <div class="field"><label>Mileage</label><input id="serviceMiles" type="number" min="0" placeholder="Mileage"></div>
-
-  <div class="field"><label>Cost ($)</label><input id="serviceCost" type="number" min="0" placeholder="0"></div>
-
-  <div class="field full"><label>Notes</label><input id="serviceNotes" placeholder="Parts, details, shop, etc."></div>
-
- </div>
-
- <div class="actions"><button class="primary" id="addService">Add maintenance entry</button></div>
-
- <hr><div id="maintenanceList"></div>
-
-</section>
-
-<section class="panel" id="compare">
-
- <h2>Compare builds</h2>
-
- <p>Compare the estimated totals of vehicles saved in your garage.</p>
-
- <div class="grid">
-
-  <div class="field"><label>First vehicle</label><select id="compareA"></select></div>
-
-  <div class="field"><label>Second vehicle</label><select id="compareB"></select></div>
-
- </div>
-
- <div class="actions"><button class="primary" id="compareButton">Compare</button></div>
-
- <div id="compareResult" class="cards"></div>
-
-</section>
-
-<section class="panel" id="tools">
-
- <h2>Garage tools</h2>
-
- <p>Back up your garage, restore it, or start fresh.</p>
-
- <div class="actions">
-
-  <button class="primary" id="exportData">Export garage backup</button>
-
-  <button class="secondary" id="importButton">Import garage backup</button>
-
-  <button class="danger" id="deleteAll">Delete all garage data</button>
-
- </div>
-
- <input id="importFile" type="file" accept=".json,application/json" class="hidden">
-
- <p class="small">Export a backup before clearing browser data or switching devices. Your garage is stored locally in this browser.</p>
-
-</section>
-
-<div class="notice">
-
-BuildWise helps organize ideas and estimates. It does not verify part fitment, vehicle safety, legal compliance, product availability, or installation requirements. Verify important specifications with manufacturers and qualified professionals. Keep a backup of your garage data.
-
-</div>
-
-<footer>BUILDWISE · YOUR VEHICLES. YOUR BUILDS. YOUR VISION.</footer>
-
-</div>
-
 <script>
 
-const $=id=>document.getElementById(id);
+(()=>{
 
-const STORE="buildwise-complete-garage-v1";
+  const catalog=document.getElementById("catalog");
 
-const cats=["Wheels & tires","Suspension / lift / lowering","Engine / performance","Exhaust","Exterior / appearance","Interior","Audio / electronics","Lighting","Brakes","Maintenance / repair","Safety","Towing / utility","Other"];
+  const planner=document.getElementById("planner");
 
-const ideas=[
+  if(!catalog||!planner)return;
 
-["Wheels & tires","Aftermarket wheels","Explore different wheel styles, sizes, and finishes."],
+  const modal=document.createElement("div");
 
-["Wheels & tires","All-terrain tires","Research tire options for mixed road and trail use."],
+  modal.className="catalog-modal";
 
-["Wheels & tires","Mud-terrain tires","Explore aggressive tread styles for appropriate vehicles."],
+  modal.id="catalogModal";
 
-["Wheels & tires","Highway tires","Compare road-focused tire options."],
+  const shell=document.createElement("div");
 
-["Wheels & tires","Winter tires","Research seasonal traction options."],
+  shell.className="catalog-shell";
 
-["Wheels & tires","Wheel spacers","Research clearance, load, and installation requirements."],
+  const top=document.createElement("div");
 
-["Wheels & tires","Spare tire setup","Plan a compatible spare tire and storage solution."],
+  top.className="catalog-modal-top";
 
-["Suspension / lift / lowering","Suspension lift kit","Explore a raised ride-height setup."],
+  const heading=document.createElement("strong");
 
-["Suspension / lift / lowering","Leveling kit","Explore a more level vehicle stance."],
+  heading.textContent="Choose upgrades";
 
-["Suspension / lift / lowering","Lowering springs","Explore a lower ride-height style."],
+  const close=document.createElement("button");
 
-["Suspension / lift / lowering","Coilover suspension","Research adjustable suspension systems."],
+  close.className="secondary";
 
-["Suspension / lift / lowering","Shocks and struts","Research replacement or upgraded dampers."],
+  close.textContent="Done";
 
-["Suspension / lift / lowering","Sway bars","Explore handling-related suspension components."],
+  close.onclick=closeCatalog;
 
-["Suspension / lift / lowering","Air suspension","Explore adjustable ride-height systems."],
+  top.append(heading,close);
 
-["Engine / performance","Cold air intake","Research intake options for the exact engine."],
+  shell.append(top,catalog);
 
-["Engine / performance","ECU tuning","Explore professionally supported tuning options."],
+  modal.append(shell);
 
-["Engine / performance","Intercooler upgrade","Research cooling upgrades where applicable."],
+  document.body.append(modal);
 
-["Engine / performance","Performance headers","Explore engine exhaust-side upgrades."],
+  function openCatalog(){
 
-["Engine / performance","Oil cooler","Research additional oil temperature management."],
+    modal.classList.add("open");
 
-["Engine / performance","Cooling system upgrade","Explore cooling system improvements."],
+    document.body.style.overflow="hidden";
 
-["Exhaust","Cat-back exhaust","Compare exhaust system styles and sound."],
+    document.getElementById("search").focus();
 
-["Exhaust","Axle-back exhaust","Explore rear exhaust section options."],
+  }
 
-["Exhaust","Muffler upgrade","Compare sound characteristics and legal requirements."],
+  function closeCatalog(){
 
-["Exhaust","Exhaust tips","Explore appearance options."],
+    modal.classList.remove("open");
 
-["Exterior / appearance","Front grille","Explore different grille designs."],
+    document.body.style.overflow="";
 
-["Exterior / appearance","Front bumper","Browse bumper style ideas."],
+  }
 
-["Exterior / appearance","Rear bumper","Explore rear bumper options."],
+  document.querySelectorAll('a[href="#catalog"]').forEach(link=>{
 
-["Exterior / appearance","Side steps","Explore access and appearance upgrades."],
+    link.addEventListener("click",e=>{
 
-["Exterior / appearance","Window tint","Check local tint laws and visibility requirements."],
+      e.preventDefault();
 
-["Exterior / appearance","Body graphics","Explore custom decals and graphics."],
+      openCatalog();
 
-["Exterior / appearance","Spoiler / wing","Browse exterior styling ideas."],
+    });
 
-["Exterior / appearance","Fender flares","Explore fender styling and tire coverage."],
+  });
 
-["Exterior / appearance","Bed cover","Browse truck bed cover styles."],
+  const browse=document.createElement("button");
 
-["Exterior / appearance","Roof rack","Explore extra cargo storage."],
+  browse.className="primary";
 
-["Interior","Seat covers","Explore interior protection and styling."],
+  browse.textContent="+ Browse upgrade catalog";
 
-["Interior","Floor mats","Browse interior floor protection."],
+  browse.onclick=openCatalog;
 
-["Interior","Steering wheel","Research compatible steering wheel options."],
+  const actions=planner.querySelector(".actions");
 
-["Interior","Shift knob","Explore interior details."],
+  actions.insertBefore(browse,actions.firstChild);
 
-["Interior","Interior trim","Browse cabin appearance upgrades."],
+  modal.addEventListener("click",e=>{
 
-["Interior","Seat upgrade","Research compatible seating options."],
+    if(e.target===modal)closeCatalog();
 
-["Audio / electronics","Subwoofer system","Plan a subwoofer and enclosure setup."],
+  });
 
-["Audio / electronics","Amplifier upgrade","Research power and wiring compatibility."],
+  document.getElementById("catalogItems").addEventListener("click",e=>{
 
-["Audio / electronics","Speaker upgrade","Explore speaker system options."],
+    if(e.target.closest("button.primary")){
 
-["Audio / electronics","Head unit","Browse infotainment upgrades."],
+      closeCatalog();
 
-["Audio / electronics","Sound deadening","Explore cabin noise reduction materials."],
+      planner.scrollIntoView({behavior:"smooth"});
 
-["Audio / electronics","Backup camera","Explore rear visibility technology."],
+    }
 
-["Lighting","LED headlights","Check beam pattern and road legality."],
+  });
 
-["Lighting","Fog lights","Explore auxiliary visibility lighting."],
+  document.addEventListener("keydown",e=>{
 
-["Lighting","Interior lighting","Browse cabin lighting ideas."],
+    if(e.key==="Escape")closeCatalog();
 
-["Lighting","Bed lighting","Explore cargo area illumination."],
+  });
 
-["Lighting","Tail lights","Browse replacement styling options."],
-
-["Brakes","Brake pad upgrade","Research appropriate pad options."],
-
-["Brakes","Brake rotor upgrade","Compare compatible rotor options."],
-
-["Brakes","Brake fluid service","Plan brake system maintenance."],
-
-["Brakes","Brake inspection","Plan a professional brake inspection."],
-
-["Maintenance / repair","Oil service","Track routine oil and filter service."],
-
-["Maintenance / repair","Battery replacement","Research correct battery specifications."],
-
-["Maintenance / repair","Belts and hoses","Plan inspection and replacement as needed."],
-
-["Maintenance / repair","Spark plugs","Research correct engine-specific parts."],
-
-["Maintenance / repair","Transmission service","Follow the manufacturer's maintenance schedule."],
-
-["Maintenance / repair","Air filters","Track engine and cabin filter service."],
-
-["Safety","Dash camera","Explore recording and driver-awareness equipment."],
-
-["Safety","Tire pressure monitoring","Research compatible monitoring systems."],
-
-["Safety","First aid kit","Plan basic vehicle emergency supplies."],
-
-["Safety","Visibility equipment","Explore appropriate visibility accessories."],
-
-["Towing / utility","Tow hitch","Verify vehicle towing ratings and compatibility."],
-
-["Towing / utility","Trailer wiring","Research compatible trailer electrical connections."],
-
-["Towing / utility","Bed storage","Explore truck cargo organization."],
-
-["Towing / utility","Recovery equipment","Research safe, rated recovery equipment."],
-
-["Towing / utility","Cargo organizer","Explore practical storage options."],
-
-["Other","Custom fabrication","Plan a professionally evaluated custom project."],
-
-["Other","Vehicle wrap","Explore paint protection and styling options."],
-
-["Other","Paint protection film","Research paint protection options."],
-
-["Other","Ceramic coating","Explore paint care options."]
-
-];
-
-let garage=[],activeId=null,upgrades=[],maintenance=[],photoData=null,activeCategory="All";
-
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
-
-function money(n){return Number(n||0).toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0})}
-
-function safeRead(){try{return JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){return []}}
-
-function saveStore(){try{localStorage.setItem(STORE,JSON.stringify(garage));return true}catch(e){alert("Storage is full. Try a smaller photo or export a backup.");return false}}
-
-function title(v){return [v.year,v.make,v.model].filter(Boolean).join(" ")||"Unnamed vehicle"}
-
-function currentData(){
-
- return {type:$("type").value,year:$("year").value,make:$("make").value,model:$("model").value,trim:$("trim").value,drive:$("drive").value,buildName:$("buildName").value,budget:$("budget").value,mileage:$("mileage").value,vehicleNotes:$("vehicleNotes").value,labor:$("labor").value,other:$("other").value,upgrades:upgrades,maintenance:maintenance,photo:photoData};
-
-}
-
-function currentEntry(){return garage.find(v=>v.id===activeId)}
-
-function loadEntry(entry){
-
- activeId=entry.id;const v=entry.plan||{};
-
- $("type").value=v.type||"Car";
-
- ["year","make","model","trim","drive","buildName","budget","mileage","vehicleNotes","labor","other"].forEach(k=>$(k).value=v[k]||"");
-
- upgrades=Array.isArray(v.upgrades)?v.upgrades:[];
-
- maintenance=Array.isArray(v.maintenance)?v.maintenance:[];
-
- photoData=v.photo||null;showPhoto(photoData);
-
- $("activeLabel").textContent="Selected: "+title(v);
-
- $("plannerVehicle").textContent="Planning build for "+title(v);
-
- renderAll();calculate();window.location.hash="vehicle";
-
-}
-
-function renderGarage(){
-
- $("garageList").innerHTML="";
-
- $("garageEmpty").classList.toggle("hidden",garage.length>0);
-
- garage.forEach(entry=>{
-
-  const v=entry.plan||{},card=document.createElement("div");card.className="vehicle-card";
-
-  const info=document.createElement("div"),name=document.createElement("strong"),detail=document.createElement("div");
-
-  name.textContent=title(v);detail.className="small";
-
-  detail.textContent=(v.buildName||v.type||"Vehicle")+" · "+(v.upgrades||[]).length+" upgrades";
-
-  info.append(name,detail);
-
-  const buttons=document.createElement("div");buttons.className="actions";
-
-  const open=document.createElement("button");open.className="primary";open.textContent="Open";
-
-  open.onclick=()=>loadEntry(entry);
-
-  const del=document.createElement("button");del.className="danger";del.textContent="Delete";
-
-  del.onclick=()=>{if(confirm("Delete "+title(v)+" and its saved data?")){garage=garage.filter(x=>x.id!==entry.id);saveStore();if(activeId===entry.id)resetForm();renderAll()}};
-
-  buttons.append(open,del);card.append(info,buttons);$("garageList").append(card);
-
- });
-
- updateStats();renderCompareOptions();
-
-}
-
-function updateStats(){
-
- $("statVehicles").textContent=garage.length;
-
- $("statUpgrades").textContent=garage.reduce((n,x)=>n+(x.plan.upgrades||[]).length,0);
-
- const total=garage.reduce((n,x)=>n+(x.plan.upgrades||[]).reduce((s,u)=>s+(Number(u.price)||0),0)+(Number(x.plan.labor)||0)+(Number(x.plan.other)||0),0);
-
- $("statSpend").textContent=money(total);
-
-}
-
-function saveVehicle(){
-
- const v=currentData();
-
- if(!v.year&&!v.make&&!v.model){alert("Enter at least a year, make, or model.");return}
-
- if(!activeId)activeId=uid();
-
- const i=garage.findIndex(x=>x.id===activeId),entry={id:activeId,plan:v};
-
- if(i>=0)garage[i]=entry;else garage.push(entry);
-
- if(saveStore()){renderAll();$("activeLabel").textContent="Selected: "+title(v);alert("Vehicle saved to My Garage!")}
-
-}
-
-function resetForm(){
-
- activeId=null;upgrades=[];maintenance=[];photoData=null;
-
- $("type").value="Car";$("drive").value="";
-
- ["year","make","model","trim","buildName","budget","mileage","vehicleNotes"].forEach(k=>$(k).value="");
-
- $("labor").value=0;$("other").value=0;$("photo").value="";
-
- showPhoto(null);$("activeLabel").textContent="No vehicle selected.";
-
- $("plannerVehicle").textContent="Select or create a vehicle to begin.";
-
- renderAll();calculate();
-
-}
-
-function addUpgrade(u={}){
-
- upgrades.push({id:uid(),category:u.category||"Other",name:u.name||"",price:u.price??"",status:u.status||"Planned",notes:u.notes||""});
-
- renderAll();calculate();
-
-}
-
-function renderUpgrades(){
-
- const box=$("upgradeList");box.innerHTML="";
-
- if(!upgrades.length){box.innerHTML='<div class="empty">No upgrades yet. Browse the catalog or add a custom upgrade.</div>';return}
-
- upgrades.forEach((u,i)=>{
-
-  const row=document.createElement("div"),meta=document.createElement("div");
-
-  row.className="upgrade-row";meta.className="upgrade-meta";
-
-  const name=document.createElement("input");name.placeholder="Upgrade name";name.value=u.name;
-
-  name.oninput=()=>upgrades[i].name=name.value;
-
-  const price=document.createElement("input");price.type="number";price.min="0";price.placeholder="Price";price.value=u.price;
-
-  price.oninput=()=>{upgrades[i].price=price.value;calculate()};
-
-  const del=document.createElement("button");del.className="danger";del.textContent="×";
-
-  del.onclick=()=>{upgrades.splice(i,1);renderAll();calculate()};
-
-  row.append(name,price,del);
-
-  const cat=document.createElement("select");cats.forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;cat.append(o)});
-
-  cat.value=u.category;cat.onchange=()=>upgrades[i].category=cat.value;
-
-  const status=document.createElement("select");
-
-  ["Planned","Researching","Purchased","Installed"].forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;status.append(o)});
-
-  status.value=u.status||"Planned";status.onchange=()=>{upgrades[i].status=status.value;renderChecklist()};
-
-  const note=document.createElement("input");note.placeholder="Notes (optional)";note.value=u.notes||"";
-
-  note.oninput=()=>upgrades[i].notes=note.value;
-
-  meta.append(cat,status,note);
-
-  box.append(row,meta);
-
- });
-
-}
-
-function calculate(){
-
- const total=upgrades.reduce((n,u)=>n+(Number(u.price)||0),0)+(Number($("labor").value)||0)+(Number($("other").value)||0);
-
- $("total").textContent=money(total);
-
- const budget=Number($("budget").value)||0;
-
- $("budgetStatus").textContent=budget?(total>budget?"Over budget by "+money(total-budget):money(budget-total)+" remaining in budget"):"Set a budget to compare.";
-
-}
-
-function renderChecklist(){
-
- const box=$("checklistItems");box.innerHTML="";
-
- if(!upgrades.length){$("progressSummary").textContent="No upgrades yet."; $("progressBar").value=0;return}
-
- const done=upgrades.filter(u=>u.status==="Installed").length;
-
- $("progressSummary").textContent=done+" of "+upgrades.length+" upgrades installed";
-
- $("progressBar").value=done/upgrades.length*100;
-
- upgrades.forEach(u=>{
-
-  const line=document.createElement("div");line.className="checkline";
-
-  const name=document.createElement("span");name.textContent=u.name||"Unnamed upgrade";
-
-  const state=document.createElement("span");state.className="small";state.textContent=u.status;
-
-  line.append(name,state);box.append(line);
-
- });
-
-}
-
-function renderMaintenance(){
-
- const box=$("maintenanceList");box.innerHTML="";
-
- if(!maintenance.length){box.innerHTML='<div class="empty">No maintenance entries yet.</div>';return}
-
- maintenance.forEach((m,i)=>{
-
-  const card=document.createElement("div");card.className="data-card";
-
-  const head=document.createElement("div");head.className="section-head";
-
-  const name=document.createElement("strong");name.textContent=m.name;
-
-  const cost=document.createElement("span");cost.className="pill";cost.textContent=money(m.cost);
-
-  head.append(name,cost);
-
-  const desc=document.createElement("p");desc.className="small";
-
-  desc.textContent=[m.date,m.miles?m.miles+" miles":"",m.notes].filter(Boolean).join(" · ");
-
-  const del=document.createElement("button");del.className="danger";del.textContent="Delete entry";
-
-  del.onclick=()=>{maintenance.splice(i,1);renderMaintenance()};
-
-  card.append(head,desc,del);box.append(card);
-
- });
-
-}
-
-function renderAll(){
-
- renderGarage();renderUpgrades();renderChecklist();renderMaintenance();calculate();
-
-}
-
-function buildTabs(){
-
- const box=$("categoryTabs");box.innerHTML="";
-
- ["All",...cats].forEach(c=>{
-
-  const b=document.createElement("button");b.className="tab"+(activeCategory===c?" active":"");b.textContent=c;
-
-  b.onclick=()=>{activeCategory=c;buildTabs();renderCatalog()};
-
-  box.append(b);
-
- });
-
-}
-
-function renderCatalog(){
-
- const box=$("catalogItems");box.innerHTML="";
-
- const q=$("search").value.toLowerCase();
-
- const filtered=ideas.filter(x=>(activeCategory==="All"||x[0]===activeCategory)&&x.join(" ").toLowerCase().includes(q));
-
- if(!filtered.length){box.innerHTML='<div class="empty">No results. Try another search.</div>';return}
-
- filtered.forEach(x=>{
-
-  const card=document.createElement("div");card.className="product-card";
-
-  const tag=document.createElement("span");tag.className="pill";tag.textContent=x[0];
-
-  const name=document.createElement("h3");name.textContent=x[1];
-
-  const desc=document.createElement("p");desc.textContent=x[2];
-
-  const add=document.createElement("button");add.className="primary";add.textContent="Add to my build";
-
-  add.onclick=()=>{addUpgrade({category:x[0],name:x[1]});$("planner").scrollIntoView({behavior:"smooth"})};
-
-  card.append(tag,name,desc,add);box.append(card);
-
- });
-
-}
-
-function showPhoto(data){
-
- const img=$("vehiclePhoto");
-
- if(data){img.src=data;img.classList.remove("hidden");$("previewEmpty").classList.add("hidden");$("previewLabel").classList.remove("hidden")}
-
- else{img.removeAttribute("src");img.classList.add("hidden");$("previewEmpty").classList.remove("hidden");$("previewLabel").classList.add("hidden")}
-
- updatePreview();
-
-}
-
-function updatePreview(){
-
- $("vehiclePhoto").style.filter=$("effect").value==="none"?"brightness("+$("brightness").value+"%)":$("effect").value+" brightness("+$("brightness").value+"%)";
-
- const on=$("wheelGuides").value==="on"&&!!photoData;
-
- $("wheelA").classList.toggle("hidden",!on);$("wheelB").classList.toggle("hidden",!on);
-
-}
-
-$("photo").onchange=e=>{
-
- const file=e.target.files[0];if(!file)return;
-
- if(!file.type.startsWith("image/")){alert("Please choose an image.");return}
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-
-  const img=new Image();
-
-  img.onload=()=>{
-
-   const scale=Math.min(1,1200/Math.max(img.width,img.height));
-
-   const canvas=document.createElement("canvas");
-
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-
-   photoData=canvas.toDataURL("image/jpeg",.78);showPhoto(photoData);
-
-  };
-
-  img.src=reader.result;
-
- };
-
- reader.readAsDataURL(file);
-
-};
-
-$("effect").onchange=updatePreview;$("wheelGuides").onchange=updatePreview;$("brightness").oninput=updatePreview;
-
-$("removePhoto").onclick=()=>{photoData=null;$("photo").value="";showPhoto(null)};
-
-$("saveVehicle").onclick=saveVehicle;
-
-$("newVehicle").onclick=()=>{resetForm();$("vehicle").scrollIntoView({behavior:"smooth"})};
-
-$("clearVehicle").onclick=()=>{if(confirm("Start a new blank vehicle form?"))resetForm()};
-
-$("manualAdd").onclick=()=>addUpgrade();
-
-$("saveBuild").onclick=()=>{if(!activeId){alert("Save a vehicle to your garage first.");return}saveVehicle()};
-
-$("clearBuild").onclick=()=>{if(confirm("Remove all upgrades from this build?")){upgrades=[];renderAll()}};
-
-$("shareBuild").onclick=()=>{
-
- const v=currentData();
-
- const text=["BUILDWISE BUILD",title(v),v.buildName||"Custom build","",...upgrades.map(u=>u.category+": "+u.name+" — "+money(u.price)+" ("+u.status+")"),"Labor: "+money(v.labor),"Other: "+money(v.other),"Total: "+$("total").textContent,"Budget: "+(v.budget?money(v.budget):"Not set")].join("\n");
-
- if(navigator.share)navigator.share({title:"My BuildWise plan",text}).catch(()=>{});
-
- else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Build copied!")).catch(()=>alert(text));
-
- else alert(text);
-
-};
-
-$("addService").onclick=()=>{
-
- const name=$("serviceName").value.trim();
-
- if(!name){alert("Enter a service or repair name.");return}
-
- maintenance.unshift({name,date:$("serviceDate").value,miles:$("serviceMiles").value,cost:$("serviceCost").value,notes:$("serviceNotes").value});
-
- ["serviceName","serviceDate","serviceMiles","serviceCost","serviceNotes"].forEach(k=>$(k).value="");
-
- renderMaintenance();
-
-};
-
-function renderCompareOptions(){
-
- ["compareA","compareB"].forEach(id=>{
-
-  const s=$(id),old=s.value;s.innerHTML="";
-
-  garage.forEach(v=>{const o=document.createElement("option");o.value=v.id;o.textContent=title(v.plan);s.append(o)});
-
-  if(garage.some(v=>v.id===old))s.value=old;
-
- });
-
-}
-
-$("compareButton").onclick=()=>{
-
- const a=garage.find(v=>v.id===$("compareA").value),b=garage.find(v=>v.id===$("compareB").value);
-
- const box=$("compareResult");box.innerHTML="";
-
- if(!a||!b){box.innerHTML='<div class="empty">Save at least two vehicles to compare builds.</div>';return}
-
- [a,b].forEach(v=>{
-
-  const p=v.plan,total=(p.upgrades||[]).reduce((n,u)=>n+(Number(u.price)||0),0)+(Number(p.labor)||0)+(Number(p.other)||0);
-
-  const card=document.createElement("div");card.className="data-card";
-
-  const name=document.createElement("h3");name.textContent=title(p);
-
-  const amount=document.createElement("strong");amount.textContent=money(total);
-
-  const count=document.createElement("p");count.className="small";count.textContent=(p.upgrades||[]).length+" planned upgrades";
-
-  card.append(name,amount,count);box.append(card);
-
- });
-
-};
-
-$("exportData").onclick=()=>{
-
- const blob=new Blob([JSON.stringify(garage,null,2)],{type:"application/json"});
-
- const url=URL.createObjectURL(blob),a=document.createElement("a");
-
- a.href=url;a.download="buildwise-garage-backup.json";a.click();URL.revokeObjectURL(url);
-
-};
-
-$("importButton").onclick=()=>$("importFile").click();
-
-$("importFile").onchange=e=>{
-
- const file=e.target.files[0];if(!file)return;
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-
-  try{
-
-   const data=JSON.parse(reader.result);
-
-   if(!Array.isArray(data)||!data.every(x=>x&&x.id&&x.plan))throw Error();
-
-   if(!confirm("Import "+data.length+" vehicles? This replaces the current garage."))return;
-
-   garage=data;saveStore();activeId=null;resetForm();renderAll();alert("Garage imported!");
-
-  }catch(err){alert("That file does not look like a valid BuildWise backup.")}
-
- };
-
- reader.readAsText(file);e.target.value="";
-
-};
-
-$("deleteAll").onclick=()=>{
-
- if(confirm("Delete ALL BuildWise garage data from this browser? Export a backup first if you need one.")){
-
-  garage=[];localStorage.removeItem(STORE);resetForm();renderAll();
-
- }
-
-};
-
-["labor","other","budget"].forEach(k=>$(k).addEventListener("input",calculate));
-
-$("search").oninput=renderCatalog;
-
-garage=safeRead();
-
-buildTabs();renderCatalog();renderAll();resetForm();
+})();
 
 </script>
-
-</body>
-
-</html>
